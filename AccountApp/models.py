@@ -11,6 +11,8 @@ def birth_date_validator(date):
     if date>= timezone.localdate():
         raise ValidationError("la date doit etre anterieur a la date d'aujouhdui")
 
+validate_past_date = birth_date_validator
+
 class User (AbstractUser):
     pass
 

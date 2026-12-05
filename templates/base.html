@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>{% block title %}Cabinet médical{% endblock %}</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 2rem; }
+    nav a { margin-right: 1rem; }
+    table { border-collapse: collapse; }
+    th, td { border: 1px solid #888; padding: 6px 10px; }
+    form.inline { display: inline; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="{% url 'liste_medecins' %}">Médecins</a>
+    <a href="{% url 'liste_patients' %}">Patients</a>
+    <a href="{% url 'liste_rdv' %}">Rendez-vous</a>
+    <a href="{% url 'rdv_par_statut' 'en-attente' %}">En attente</a>
+    <a href="{% url 'rdv_par_statut' 'confirme' %}">Confirmés</a>
+    <a href="{% url 'rdv_par_statut' 'annule' %}">Annulés</a>
+    <a href="{% url 'admin:index' %}">Admin</a>
+  </nav>
+  <hr>
+  {% block content %}{% endblock %}
+</body>
+</html>
